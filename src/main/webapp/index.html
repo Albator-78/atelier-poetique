@@ -1964,5 +1964,524 @@
     );
   </script>
 
+    <script>
+    'use strict';
+
+    // =====================================================
+    // CHEMIN DES IMAGES (0.png à 21.png)
+    // =====================================================
+
+    const CHEMIN_IMAGES = 'image';
+
+    function urlImageArcane(indice) {
+      return `${CHEMIN_IMAGES}/${indice}.png`;
+    }
+
+    // =====================================================
+    // ARCANES & SENTENCES SYNTAXIQUES (issu d'index22.html)
+    // =====================================================
+
+    const ARCANES = [
+      '0 · Le Mat',
+      'I · Le Bateleur',
+      'II · La Papesse',
+      "III · L'Impératrice",
+      "IV · L'Empereur",
+      'V · Le Pape',
+      "VI · L'Amoureux",
+      'VII · Le Chariot',
+      'VIII · La Justice',
+      "IX · L'Hermite",
+      'X · La Roue de Fortune',
+      'XI · La Force',
+      'XII · Le Pendu',
+      "XIII · L'Arcane sans nom",
+      'XIV · Tempérance',
+      'XV · Le Diable',
+      'XVI · La Maison Dieu',
+      "XVII · L'Étoile",
+      'XVIII · La Lune',
+      'XIX · Le Soleil',
+      'XX · Le Jugement',
+      'XXI · Le Monde'
+    ];
+
+    const SENTENCES_ARCANES = [
+      { pos1: "Le Fou somatise",                  pos2: "l'expérience",                     pos3: "du vécu" },
+      { pos1: "Le Bateleur transmute",            pos2: "les éléments",                     pos3: "sur la table" },
+      { pos1: "La Papesse regarde",               pos2: "la morale",                        pos3: "à l'intérieur" },
+      { pos1: "L'Impératrice évalue",             pos2: "la stabilité",                     pos3: "du foyer" },
+      { pos1: "L'Empereur débat de",              pos2: "l'autorité",                       pos3: "dans la cité" },
+      { pos1: "Le Pape bénit",                    pos2: "les sujets",                       pos3: "dans la foi" },
+      { pos1: "Les Amoureux se passionnent pour", pos2: "la prochaine rencontre",           pos3: "se dessinant" },
+      { pos1: "Le Chariot avance",                pos2: "avec la volonté",                  pos3: "en soumission" },
+      { pos1: "La Justice tranche",               pos2: "le vrai du faux",                  pos3: "avec minutie" },
+      { pos1: "L'Ermite fait avancer",            pos2: "avec la lampe de la connaissance", pos3: "sous les arches de la terre" },
+      { pos1: "La Roue de Fortune actionne",      pos2: "les oracles",                      pos3: "donnant la claire vision" },
+      { pos1: "La Force dompte",                  pos2: "le lion",                          pos3: "pour œuvrer" },
+      { pos1: "Le Pendu fait balancer",           pos2: "entre les choix",                  pos3: "de conscience" },
+      { pos1: "L'Arcane sans nom détruit",        pos2: "les miasmes",                      pos3: "annonçant un jour nouveau" },
+      { pos1: "La Tempérance transvase",          pos2: "l'âme",                            pos3: "du nectar de vie" },
+      { pos1: "Le Diable exerce",                 pos2: "le sens",                          pos3: "de la créativité" },
+      { pos1: "La Maison-Dieu impose",            pos2: "l'esprit de changement",           pos3: "dans la contrariété" },
+      { pos1: "L'Étoile nourrit",                 pos2: "les états d'âme",                  pos3: "dévoilant le doute" },
+      { pos1: "La Lune attire",                   pos2: "le substantiel",                   pos3: "de la matière" },
+      { pos1: "Le Soleil sollicite",              pos2: "l'ego",                            pos3: "dans l'amitié solide" },
+      { pos1: "Le Jugement catalyse",             pos2: "une renaissance",                  pos3: "en un recueillement" },
+      { pos1: "Le Monde se façonne par",          pos2: "le refreinement",                  pos3: "de nombreux désirs" }
+    ];
+
+    // =====================================================
+    // VERS POÉTIQUES ORIGINAUX (5 - 7 - 5)
+    // =====================================================
+
+    const VERS_POS_1 = [
+      "Le sac sur l'épaule,",
+      'Sur la table neuve,',
+      'Sous le voile sombre,',
+      'Graine en plein sillon,',
+      'Pierre sur le roc,',
+      'Entre deux piliers,',
+      'Au croisement nu,',
+      'Deux sphinx attelés,',
+      'Plateaux de métal,',
+      'Pas lents dans la nuit,',
+      'Le cercle a tourné,',
+      'Le feu maîtrisé,',
+      'Liens noués au bois,',
+      'Épis moissonnés,',
+      "Deux coupes d'argent,",
+      'Chaînes au brasier,',
+      'Tour dressée trop haut,',
+      "Cruches d'eau versées,",
+      "Reflets sur l'étang,",
+      "L'ombre derrière soi,",
+      'Appel sous la dalle,',
+      'Quatre coins du ciel,'
+    ];
+
+    const VERS_POS_2 = [
+      'Au bord du gouffre sans nom,',
+      'La main choisit ses outils,',
+      "Le livre scellé d'argent,",
+      "L'étoile au front souverain,",
+      "L'équerre trace la loi,",
+      'Le souffle unit les esprits,',
+      'Le cœur hésite et frémit,',
+      'Les rênes fermes en main,',
+      'Le glaive tranche le doute,',
+      'La lampe sous le manteau,',
+      'La main saisit le pivot,',
+      'Douceur sur la gueule ouverte,',
+      "Le ciel regarde à l'envers,",
+      "L'acier dénude le sol,",
+      "L'eau pure passe sans bruit,",
+      'Les torches dansent la nuit,',
+      "L'éclair frappe le donjon,",
+      "À genoux sous l'astre clair,",
+      'Deux tours veillent dans le bleu,',
+      'Le grand jour chauffe la pierre,',
+      "L'éclat d'or fend le silence,",
+      'Danse au cœur de la couronne,'
+    ];
+
+    const VERS_POS_3 = [
+      'Le vent libre appelle.',
+      "L'œuvre prend racine.",
+      "L'ombre se dévoile.",
+      'Le verbe fleurit.',
+      "L'édifice tient.",
+      "Le lien s'accomplit.",
+      'La voie se décide.',
+      'Le char passe en roi.',
+      'Tout reprend son poids.',
+      "Le sentier s'éclaire.",
+      'Le sort se renverse.',
+      'Le calme triomphe.',
+      "L'être lâche prise.",
+      'Un germe renaît.',
+      "La fièvre s'apaise.",
+      'Le pacte se brise.',
+      "Les murs s'ouvrent nus.",
+      'La terre reverdit.',
+      "Le songe s'éveille.",
+      'La joie rayonne.',
+      "L'âme se relève.",
+      'Le cycle est entier.'
+    ];
+
+    // =====================================================
+    // VERS HYBRIDES (MIX SENTENCES DU TAROT & IMAGES HAÏKU)
+    // =====================================================
+
+    const MIX_POS_1 = [
+      "Le Fou somatise,",
+      "Le Bateleur transmute,",
+      "La Papesse regarde,",
+      "L'Impératrice évalue,",
+      "L'Empereur débat,",
+      "Le Pape bénit l'ombre,",
+      "Les Amoureux brûlent,",
+      "Le Chariot avance,",
+      "La Justice tranche,",
+      "L'Ermite éclaire l'ombre,",
+      "La Roue actionne,",
+      "La Force dompte,",
+      "Le Pendu balance,",
+      "La Mort dénude,",
+      "Tempérance verse,",
+      "Le Diable exerce,",
+      "La Tour impose,",
+      "L'Étoile nourrit,",
+      "La Lune attire,",
+      "Le Soleil éclaire,",
+      "Le Jugement éveille,",
+      "Le Monde façonne,"
+    ];
+
+    const MIX_POS_2 = [
+      "l'expérience au bord du gouffre,",
+      "les éléments sur la table neuve,",
+      "la morale sous le livre d'argent,",
+      "la stabilité au front souverain,",
+      "l'autorité que l'équerre trace,",
+      "les esprits unis par le souffle,",
+      "la rencontre où le cœur frémit,",
+      "la volonté rênes fermes en main,",
+      "le vrai du faux sous le glaive clair,",
+      "la lampe d'or sous le grand manteau,",
+      "les oracles au pivot du sort,",
+      "le lion doux sur la gueule ouverte,",
+      "les choix profonds vus à l'envers,",
+      "les miasmes fauchés à ras du sol,",
+      "l'âme limpide coulant sans bruit,",
+      "la créativité dans les torches,",
+      "le changement sous l'éclair brutal,",
+      "les états d'âme sous l'astre clair,",
+      "le substantiel dans le bleu profond,",
+      "l'ego brûlant qui chauffe la pierre,",
+      "la renaissance fendant le silence,",
+      "le refreinement au cœur du cercle,"
+    ];
+
+    const MIX_POS_3 = [
+      "au vent du vécu.",
+      "sur la table nue.",
+      "au fond de soi-même.",
+      "au sein du foyer.",
+      "dans la cité vive.",
+      "dans la foi qui lie.",
+      "quand la voie s'ouvre.",
+      "en pleine maîtrise.",
+      "avec minutie.",
+      "sous l'arche de terre.",
+      "en claire vision.",
+      "pour œuvrer en paix.",
+      "en pure conscience.",
+      "vers un jour nouveau.",
+      "au nectar de vie.",
+      "le pacte brisé.",
+      "dans la brèche ouverte.",
+      "dévoilant le doute.",
+      "au cœur de la matière.",
+      "en amitié pure.",
+      "en recueillement.",
+      "parmi les désirs."
+    ];
+
+    // =====================================================
+    // MOTEUR DE SECOURS JS (SI CLASSES.WASM EST ABSENT)
+    // =====================================================
+
+    function creerMoteurFallbackJS() {
+      let l1 = 0, l2 = 1, l3 = 2;
+      const voyelles = 'aeiouyàâäéèêëîïôöùûüÿ';
+
+      function compterSyllabesJS(vers) {
+        const mots = vers.toLowerCase().trim()
+          .replace(/[^a-zàâäéèêëîïôöùûüÿ\s'-]/g, '')
+          .replace(/['-]/g, ' ')
+          .split(/\s+/).filter(Boolean);
+        let total = 0;
+        for (let m = 0; m < mots.length; m++) {
+          const mot = mots[m];
+          let s = 0, dansV = false;
+          for (const c of mot) {
+            if (voyelles.includes(c)) {
+              if (!dansV) { s++; dansV = true; }
+            } else { dansV = false; }
+          }
+          const fin = (m === mots.length - 1);
+          const suivV = !fin && voyelles.includes(mots[m + 1][0]);
+          if (s > 1 && (fin || suivV) && (mot.endsWith('e') || mot.endsWith('es') || (fin && mot.endsWith('ent')))) {
+            s--;
+          }
+          total += Math.max(1, s);
+        }
+        return Math.max(1, total);
+      }
+
+      return {
+        estFallback: true,
+        tirerTriade() {
+          const pool = Array.from({ length: 22 }, (_, i) => i);
+          l1 = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+          l2 = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+          l3 = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        },
+        getLame(pos) { return pos === 1 ? l1 : pos === 2 ? l2 : l3; },
+        getSyllabesVers(pos) {
+          const v = pos === 1 ? VERS_POS_1[l1] : pos === 2 ? VERS_POS_2[l2] : VERS_POS_3[l3];
+          return compterSyllabesJS(v);
+        },
+        aRimeEmbrassee() {
+          const clean = s => s.toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüÿ]/g, '').replace(/e$/, '');
+          const f1 = clean(VERS_POS_1[l1]), f3 = clean(VERS_POS_3[l3]);
+          return (f1.length >= 2 && f3.length >= 2 && f1.slice(-2) === f3.slice(-2)) ? 1 : 0;
+        }
+      };
+    }
+
+    // =====================================================
+    // ÉTAT GLOBAL
+    // =====================================================
+
+    let moteurTirage = null;
+    let indicesCourants = [0, 1, 2];
+    let tirageImporteCourant = false;
+    let modePoeme = 'mix';
+
+    const PARAMS = new URLSearchParams(location.search);
+
+    function echapperHTML(valeur) {
+      return String(valeur ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function lireListeNombres(nom) {
+      const valeur = PARAMS.get(nom);
+      if (!valeur) return [];
+      return valeur.split(',').map(e => parseInt(e, 10)).filter(Number.isFinite);
+    }
+
+    function lireContexteYiKing() {
+      const hexagramme = parseInt(PARAMS.get('hex'), 10);
+      const relatif = parseInt(PARAMS.get('vers'), 10);
+      const arcanes = PARAMS.get('arcanes')
+        ? PARAMS.get('arcanes').split('|').map(nom => nom.trim()).filter(Boolean)
+        : [];
+
+      return {
+        actif: hexagramme >= 1 && hexagramme <= 64,
+        hexagramme: hexagramme >= 1 && hexagramme <= 64 ? hexagramme : null,
+        relatif: relatif >= 1 && relatif <= 64 ? relatif : null,
+        lignes: lireListeNombres('lignes'),
+        mutantes: lireListeNombres('mutantes'),
+        trigrammeInferieur: PARAMS.get('base') || '',
+        trigrammeSuperieur: PARAMS.get('manifestation') || '',
+        arcanes
+      };
+    }
+
+    const CONTEXTE_YI_KING = lireContexteYiKing();
+
+    function normaliserTexte(texte) {
+      return String(texte || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’']/g, '')
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toLowerCase();
+    }
+
+    function nomArcaneSansNumero(arcane) {
+      return String(arcane)
+        .replace(/^(0|I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX|XXI)\s*·\s*/i, '')
+        .trim();
+    }
+
+    function appliquerAliasArcane(nom) {
+      const alias = {
+        ermite: 'hermite',
+        lermite: 'lhermite',
+        fou: 'mat',
+        lefou: 'lemat',
+        arcane13: 'arcanesansnom',
+        larcane13: 'larcanesansnom'
+      };
+      return alias[nom] || nom;
+    }
+
+    function trouverIndiceArcane(nom) {
+      const recherche = appliquerAliasArcane(normaliserTexte(nom));
+      return ARCANES.findIndex(arcane => {
+        let nomNormalise = normaliserTexte(nomArcaneSansNumero(arcane));
+        nomNormalise = appliquerAliasArcane(nomNormalise);
+        return nomNormalise === recherche;
+      });
+    }
+
+    function indicesArcanesYiKing() {
+      if (!CONTEXTE_YI_KING.actif || CONTEXTE_YI_KING.arcanes.length !== 3) return null;
+      const indices = CONTEXTE_YI_KING.arcanes.map(trouverIndiceArcane);
+      return indices.every(index => index >= 0) ? indices : null;
+    }
+
+    function afficherContexteYiKing() {
+      if (!CONTEXTE_YI_KING.actif) return;
+      const zone = document.getElementById('contexte-yijing');
+      const boutonRetour = document.getElementById('btn-retour-oracle');
+
+      const lignes = CONTEXTE_YI_KING.lignes.length
+        ? CONTEXTE_YI_KING.lignes.map(echapperHTML).join(' · ')
+        : 'non transmises';
+
+      const mutantes = CONTEXTE_YI_KING.mutantes.length
+        ? CONTEXTE_YI_KING.mutantes.map(echapperHTML).join(', ')
+        : 'aucune';
+
+      let trigrammesHTML = '';
+      if (CONTEXTE_YI_KING.trigrammeInferieur && CONTEXTE_YI_KING.trigrammeSuperieur) {
+        trigrammesHTML = `
+          <div>
+            <strong>Mouvement symbolique :</strong>
+            ${echapperHTML(CONTEXTE_YI_KING.trigrammeInferieur)} →
+            ${echapperHTML(CONTEXTE_YI_KING.trigrammeSuperieur)}
+          </div>
+        `;
+      }
+
+      const evolutionHTML = CONTEXTE_YI_KING.relatif
+        ? `<div class="contexte-yijing-evolution">L’hexagramme ${CONTEXTE_YI_KING.hexagramme} se transforme vers l’hexagramme ${CONTEXTE_YI_KING.relatif}.</div>`
+        : `<div class="contexte-yijing-evolution">L’hexagramme ${CONTEXTE_YI_KING.hexagramme} se présente sans ligne mutante.</div>`;
+
+      zone.hidden = false;
+      boutonRetour.hidden = false;
+
+      zone.innerHTML = `
+        <div class="contexte-yijing-title">☯ Résonance du tirage Yi King</div>
+        <div><strong>Hexagramme initial :</strong> ${CONTEXTE_YI_KING.hexagramme}</div>
+        ${CONTEXTE_YI_KING.relatif ? `<div><strong>Hexagramme relatif :</strong> ${CONTEXTE_YI_KING.relatif}</div>` : ''}
+        <div><strong>Lignes :</strong> ${lignes}</div>
+        <div><strong>Lignes mutantes :</strong> ${mutantes}</div>
+        ${trigrammesHTML}
+        ${evolutionHTML}
+      `;
+    }
+
+    function afficherCartes(indices, tirageImporte) {
+      const positions = tirageImporte
+        ? [
+            { titre: 'I · Individuation', role: 'Le sujet agissant', cle: 'pos1', question: 'Qu’est-ce qui cherche à se constituer ?' },
+            { titre: 'II · Synchronicité', role: 'L’objet en jeu', cle: 'pos2', question: 'Qu’est-ce que la situation me renvoie ?' },
+            { titre: 'III · Conduite', role: 'Le lieu & la manière', cle: 'pos3', question: 'Comment conduire la transformation ?' }
+          ]
+        : [
+            { titre: 'I · Passé / Sujet', role: 'Le sujet agissant', cle: 'pos1', question: '' },
+            { titre: 'II · Présent / Objet', role: 'L’objet en jeu', cle: 'pos2', question: '' },
+            { titre: 'III · Futur / Manière', role: 'Le lieu & la manière', cle: 'pos3', question: '' }
+          ];
+
+      const cartes = indices.map((indice, position) => ({ indice, ...positions[position] }));
+
+      document.getElementById('triade').innerHTML = cartes
+        .map(carte => {
+          const nomArcane = ARCANES[carte.indice];
+          const srcImage = urlImageArcane(carte.indice);
+          const fragment = SENTENCES_ARCANES[carte.indice][carte.cle];
+
+          return `
+            <article class="lame-card">
+              <span class="lame-pos">${echapperHTML(carte.titre)}</span>
+              <div class="lame-img-wrap">
+                <img class="lame-img" src="${echapperHTML(srcImage)}" alt="${echapperHTML(nomArcane)}" loading="eager">
+              </div>
+              <span class="lame-nom">${echapperHTML(nomArcane)}</span>
+              <div class="lame-sentence">
+                <span class="lame-role-syntaxe">${echapperHTML(carte.role)}</span>
+                « ${echapperHTML(fragment)} »
+              </div>
+              ${carte.question ? `<div class="tarot-question">${echapperHTML(carte.question)}</div>` : ''}
+            </article>
+          `;
+        })
+        .join('');
+
+      const [i1, i2, i3] = indices;
+      document.getElementById('oracle-phrase').innerHTML = `
+        <span class="frag-sujet">${echapperHTML(SENTENCES_ARCANES[i1].pos1)}</span>
+        <span class="frag-objet">${echapperHTML(SENTENCES_ARCANES[i2].pos2)}</span>
+        <span class="frag-circ">${echapperHTML(SENTENCES_ARCANES[i3].pos3)}</span>.
+      `;
+
+      afficherGalerieComplete(indices);
+    }
+
+    function afficherGalerieComplete(indicesActifs = []) {
+      const grille = document.getElementById('galerie-grille');
+      if (!grille) return;
+
+      grille.innerHTML = ARCANES
+        .map((nomArcane, indice) => {
+          const estActif = indicesActifs.includes(indice);
+          const srcImage = urlImageArcane(indice);
+          const s = SENTENCES_ARCANES[indice];
+
+          return `
+            <div class="galerie-item ${estActif ? 'active' : ''}" title="${echapperHTML(`${s.pos1} / ${s.pos2} / ${s.pos3}`)}">
+              <img src="${echapperHTML(srcImage)}" alt="${echapperHTML(nomArcane)}" loading="lazy">
+              <span class="galerie-item-titre">${echapperHTML(nomArcane)}</span>
+              <span class="galerie-item-fichier">${indice}.png</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function obtenirVersSelonMode(i1, i2, i3) {
+      if (modePoeme === 'haiku') {
+        return {
+          v1: VERS_POS_1[i1],
+          v2: VERS_POS_2[i2],
+          v3: VERS_POS_3[i3],
+          note: 'Structure classique 5–7–5 syllabes issue du répertoire poétique.'
+        };
+      }
+      if (modePoeme === 'sentence') {
+        return {
+          v1: SENTENCES_ARCANES[i1].pos1 + ',',
+          v2: SENTENCES_ARCANES[i2].pos2 + ',',
+          v3: SENTENCES_ARCANES[i3].pos3 + '.',
+          note: 'Tercet syntaxique pur : Sujet agissant · Objet en jeu · Lieu & manière.'
+        };
+      }
+      return {
+        v1: MIX_POS_1[i1],
+        v2: MIX_POS_2[i2],
+        v3: MIX_POS_3[i3],
+        note: 'Tissage cohérent unissant l’action des sentences du Tarot et l’imagerie du haïku.'
+      };
+    }
+
+    function afficherPoeme(i1, i2, i3) {
+      const { v1, v2, v3, note } = obtenirVersSelonMode(i1, i2, i3);
+      document.getElementById('poeme').innerHTML = `
+        ${echapperHTML(v1)}<br>
+        ${echapperHTML(v2)}<br>
+        ${echapperHTML(v3)}
+        <span class="vers-sous-texte">${echapperHTML(note)}</span>
+      `;
+    }
+
+    function afficherAnalyseWasm(i1, i2, i3) {
+      const s1 = moteurTirage.getSyllabesVers(1);
+      const s2 = moteurTirage.getSyllabesVers(2);
+      const s3 = moteurTirage.getSyllabesVers(3);
+      cons
+  
 </body>
 </html>
