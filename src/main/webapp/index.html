@@ -3,168 +3,286 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Atelier poétique relié à l’Oracle Yi King, aux sentences des Arcanes et à une triade du Tarot en haïku.">
   <meta name="theme-color" content="#8c4a32">
   <title>Tarot poétique — Triade en haïku &amp; Oracle</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    body {
-      display: flex; justify-content: center; padding: 2rem 1rem;
-      background: #faf8f5; color: #2c2a29; font-family: Georgia, serif;
-    }
-    .container {
-      width: 100%; max-width: 740px; padding: 2.25rem;
-      background: #fff; border: 1px solid #e6e0d8; border-radius: 10px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    }
-    h1 {
-      margin: 0 0 0.55rem; color: #8c4a32;
-      font-size: clamp(1.45rem, 5vw, 2rem); line-height: 1.25; text-align: center;
-    }
-    .sous-titre {
-      margin: 0 auto 1.5rem; color: #7a746e; font-family: system-ui, sans-serif;
-      font-size: 0.88rem; line-height: 1.55; text-align: center;
-    }
-    .contexte-yijing {
-      margin: 1.25rem 0; padding: 1rem 1.15rem;
-      background: linear-gradient(135deg, rgba(140, 74, 50, 0.08), rgba(245, 238, 228, 0.7));
-      border: 1px solid #d8c7b8; border-left: 4px solid #8c4a32; border-radius: 7px;
-      color: #55504c; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.65;
-    }
+    body { margin: 0; display: flex; justify-content: center; padding: 1.5rem 0.8rem; background: #faf8f5; color: #2c2a29; font-family: Georgia, serif; }
+    .container { width: 100%; max-width: 740px; padding: 1.8rem 1.4rem; background: #fff; border: 1px solid #e6e0d8; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    h1 { margin: 0 0 0.5rem; color: #8c4a32; font-size: clamp(1.4rem, 5vw, 2rem); text-align: center; }
+    .sous-titre { margin: 0 auto 1.4rem; color: #7a746e; font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.5; text-align: center; }
+    .contexte-yijing { margin: 1.2rem 0; padding: 1rem; background: rgba(140,74,50,0.07); border: 1px solid #d8c7b8; border-left: 4px solid #8c4a32; border-radius: 7px; font-family: system-ui, sans-serif; font-size: 0.85rem; line-height: 1.6; }
     .contexte-yijing[hidden] { display: none; }
-    .contexte-yijing strong { color: #8c4a32; }
-    .contexte-yijing-title { margin-bottom: 0.55rem; color: #8c4a32; font-family: Georgia, serif; font-size: 1.05rem; font-weight: bold; }
-    .contexte-yijing-evolution { margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(140, 74, 50, 0.18); font-family: Georgia, serif; font-style: italic; }
-    .triade {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem; margin: 1.25rem 0; font-family: system-ui, sans-serif;
-    }
-    .lame-card {
-      display: flex; flex-direction: column; align-items: center; min-width: 0;
-      padding: 0.9rem 0.65rem; background: #faf8f5; border: 1px solid #e6e0d8;
-      border-radius: 7px; text-align: center;
-    }
-    .lame-pos {
-      display: block; min-height: 2em; margin-bottom: 0.5rem; color: #7a746e;
-      font-size: 0.7rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.7px; text-transform: uppercase;
-    }
-    .lame-img-wrap {
-      width: 100%; max-width: 145px; aspect-ratio: 3 / 5; margin: 0 auto 0.65rem;
-      background: #f0ebe3; border: 1px solid #d8c7b8; border-radius: 5px;
-      overflow: hidden; box-shadow: 0 2px 8px rgba(44, 42, 41, 0.08);
-    }
+    .triade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 1.2rem 0; font-family: system-ui, sans-serif; }
+    .lame-card { display: flex; flex-direction: column; align-items: center; padding: 0.8rem 0.6rem; background: #faf8f5; border: 1px solid #e6e0d8; border-radius: 7px; text-align: center; }
+    .lame-pos { margin-bottom: 0.45rem; color: #7a746e; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+    .lame-img-wrap { width: 100%; max-width: 140px; aspect-ratio: 3/5; margin: 0 auto 0.6rem; background: #f0ebe3; border: 1px solid #d8c7b8; border-radius: 5px; overflow: hidden; }
     .lame-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .lame-nom { display: block; color: #2c2a29; font-family: Georgia, serif; font-size: 0.92rem; font-weight: 700; line-height: 1.4; }
-    .lame-sentence {
-      margin-top: 0.55rem; padding: 0.45rem 0.5rem; width: 100%;
-      background: rgba(140, 74, 50, 0.05); border-radius: 4px; color: #8c4a32;
-      font-family: Georgia, serif; font-size: 0.8rem; font-style: italic; line-height: 1.35;
-    }
-    .lame-role-syntaxe {
-      display: block; margin-bottom: 0.15rem; color: #7a746e; font-family: system-ui, sans-serif;
-      font-size: 0.64rem; font-style: normal; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
-    }
-    .tarot-question {
-      margin-top: 0.55rem; padding-top: 0.5rem; border-top: 1px solid #e6e0d8;
-      color: #7a746e; font-family: Georgia, serif; font-size: 0.75rem; font-style: italic; line-height: 1.4;
-    }
-    .oracle-box {
-      margin: 1.4rem 0 1.1rem; padding: 1.15rem 1.35rem;
-      background: linear-gradient(135deg, #fdfbf7, #f6efe6);
-      border: 1px solid #dfcfc0; border-radius: 8px; text-align: center;
-    }
-    .oracle-label {
-      display: block; margin-bottom: 0.45rem; color: #8c4a32; font-family: system-ui, sans-serif;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-    }
-    .oracle-phrase { color: #2c2a29; font-family: Georgia, serif; font-size: clamp(1.02rem, 3.5vw, 1.2rem); line-height: 1.6; }
-    .frag-sujet { color: #6e3522; font-style: italic; }
-    .frag-objet { color: #2c2a29; font-weight: 700; }
-    .frag-circ { color: #4f5d66; font-style: italic; }
-    .mode-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 0.5rem; margin: 1.4rem 0 0.55rem;
-    }
-    .poeme-label { color: #8c4a32; font-family: system-ui, sans-serif; font-size: 0.76rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
-    .mode-pills { display: inline-flex; gap: 0.35rem; background: #f3eee8; padding: 0.25rem; border-radius: 6px; border: 1px solid #e6e0d8; }
-    .mode-pill {
-      width: auto; padding: 0.35rem 0.65rem; background: transparent; color: #55504c;
-      border: none; border-radius: 4px; font-family: system-ui, sans-serif; font-size: 0.74rem; font-weight: 600; cursor: pointer;
-    }
-    .mode-pill:hover:not(:disabled) { background: rgba(140, 74, 50, 0.08); }
+    .lame-nom { color: #2c2a29; font-family: Georgia, serif; font-size: 0.9rem; font-weight: 700; }
+    .lame-sentence { margin-top: 0.5rem; padding: 0.45rem; width: 100%; background: rgba(140,74,50,0.06); border-radius: 4px; color: #8c4a32; font-family: Georgia, serif; font-size: 0.78rem; font-style: italic; }
+    .lame-role { display: block; margin-bottom: 0.15rem; color: #7a746e; font-family: system-ui, sans-serif; font-size: 0.62rem; font-style: normal; font-weight: 700; text-transform: uppercase; }
+    .tarot-question { margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid #e6e0d8; color: #7a746e; font-family: Georgia, serif; font-size: 0.74rem; font-style: italic; }
+    .oracle-box { margin: 1.3rem 0 1rem; padding: 1.1rem; background: #fdfbf7; border: 1px solid #dfcfc0; border-radius: 8px; text-align: center; }
+    .oracle-label { display: block; margin-bottom: 0.4rem; color: #8c4a32; font-family: system-ui, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    .oracle-phrase { font-size: clamp(1rem, 3.5vw, 1.18rem); line-height: 1.55; }
+    .frag-1 { color: #6e3522; font-style: italic; }
+    .frag-2 { font-weight: 700; }
+    .frag-3 { color: #4f5d66; font-style: italic; }
+    .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 1.3rem 0 0.5rem; }
+    .poeme-label { color: #8c4a32; font-family: system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    .mode-pills { display: inline-flex; gap: 0.3rem; background: #f3eee8; padding: 0.25rem; border-radius: 6px; border: 1px solid #e6e0d8; }
+    .mode-pill { padding: 0.35rem 0.6rem; background: transparent; color: #55504c; border: none; border-radius: 4px; font-family: system-ui, sans-serif; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
     .mode-pill.active { background: #8c4a32; color: #fff; }
-    .poeme-box {
-      margin: 0 0 1.4rem; padding: 1.5rem; background: #faf8f5; border-left: 3px solid #8c4a32;
-      color: #3a3532; font-size: clamp(1.08rem, 4vw, 1.28rem); font-style: italic; line-height: 1.85;
-    }
-    .vers-sous-texte {
-      display: block; margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px dashed #dfd6cc;
-      color: #7a746e; font-family: system-ui, sans-serif; font-size: 0.78rem; font-style: normal; line-height: 1.45;
-    }
-    button.btn-principal {
-      width: 100%; padding: 0.9rem 1rem; background: #8c4a32; color: #fff; border: none; border-radius: 6px;
-      font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    button.btn-principal:hover:not(:disabled) { opacity: 0.94; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(140, 74, 50, 0.2); }
-    .btn-retour {
-      display: block; width: 100%; margin-top: 0.75rem; padding: 0.8rem 1rem; background: transparent;
-      color: #8c4a32; border: 1px solid #caa994; border-radius: 6px; font-family: system-ui, sans-serif;
-      font-size: 0.9rem; font-weight: 600; text-align: center; text-decoration: none;
-    }
-    .btn-retour:hover { background: rgba(140, 74, 50, 0.06); }
-    .analyse { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e6e0d8; color: #55504c; font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.6; }
+    .poeme-box { margin: 0 0 1.3rem; padding: 1.3rem; background: #faf8f5; border-left: 3px solid #8c4a32; font-size: clamp(1.06rem, 4vw, 1.24rem); font-style: italic; line-height: 1.8; }
+    .vers-note { display: block; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px dashed #dfd6cc; color: #7a746e; font-family: system-ui, sans-serif; font-size: 0.76rem; font-style: normal; }
+    button.btn-principal { width: 100%; padding: 0.9rem; background: #8c4a32; color: #fff; border: none; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn-retour { display: block; width: 100%; margin-top: 0.7rem; padding: 0.75rem; color: #8c4a32; border: 1px solid #caa994; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; text-align: center; text-decoration: none; }
+    .analyse { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid #e6e0d8; color: #55504c; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
     .analyse-title { color: #8c4a32; font-family: Georgia, serif; font-size: 1rem; }
-    .analyse ul { margin: 0.65rem 0 0.8rem; padding-left: 1.25rem; }
-    .analyse li { margin-bottom: 0.45rem; }
-    .atelier-note {
-      margin-top: 1rem; padding: 0.75rem; background: rgba(140, 74, 50, 0.05); border-radius: 5px;
-      color: #7a746e; font-family: system-ui, sans-serif; font-size: 0.78rem; line-height: 1.55; text-align: center;
-    }
-    .galerie-section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e6e0d8; font-family: system-ui, sans-serif; }
-    .galerie-section summary { color: #8c4a32; font-family: Georgia, serif; font-size: 0.98rem; font-weight: bold; cursor: pointer; user-select: none; list-style: none; }
-    .galerie-section summary::-webkit-details-marker { display: none; }
-    .galerie-section summary::before { content: '▸ '; display: inline-block; transition: transform 0.2s; }
-    .galerie-section[open] summary::before { transform: rotate(90deg); }
-    .galerie-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-    .galerie-item {
-      display: flex; flex-direction: column; align-items: center; padding: 0.5rem;
-      background: #faf8f5; border: 1px solid #e6e0d8; border-radius: 6px; text-align: center;
-    }
-    .galerie-item.active { background: rgba(140, 74, 50, 0.06); border-color: #8c4a32; box-shadow: 0 2px 8px rgba(140, 74, 50, 0.14); }
-    .galerie-item img { width: 100%; aspect-ratio: 3 / 5; object-fit: cover; border-radius: 4px; border: 1px solid #d8c7b8; margin-bottom: 0.45rem; }
-    .galerie-item-titre { color: #2c2a29; font-family: Georgia, serif; font-size: 0.76rem; font-weight: 700; line-height: 1.3; }
-    .galerie-item-fichier { margin-top: 0.2rem; color: #7a746e; font-size: 0.68rem; }
-    @media (max-width: 620px) {
-      body { padding: 1rem 0.7rem; }
-      .container { padding: 1.4rem 1rem; }
-      .triade { grid-template-columns: 1fr; }
-      .lame-pos { min-height: auto; }
-      .lame-img-wrap { max-width: 170px; }
-      .poeme-box { padding: 1.15rem; }
-    }
+    .galerie-section { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid #e6e0d8; font-family: system-ui, sans-serif; }
+    .galerie-section summary { color: #8c4a32; font-family: Georgia, serif; font-weight: 700; cursor: pointer; }
+    .galerie-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 0.65rem; margin-top: 0.9rem; }
+    .galerie-item { padding: 0.45rem; background: #faf8f5; border: 1px solid #e6e0d8; border-radius: 6px; text-align: center; font-size: 0.74rem; }
+    .galerie-item.active { border-color: #8c4a32; background: rgba(140,74,50,0.07); }
+    .galerie-item img { width: 100%; aspect-ratio: 3/5; object-fit: cover; border-radius: 4px; margin-bottom: 0.35rem; }
+    @media (max-width: 620px) { .triade { grid-template-columns: 1fr; } .lame-img-wrap { max-width: 165px; } }
   </style>
 </head>
 <body>
   <main class="container">
     <h1>Tarot poétique — Triade en haïku</h1>
     <p class="sous-titre">Alliance entre la syntaxe divinatoire des trois Arcanes, la métrique du haïku et l’Oracle Yi King.</p>
-
-    <section class="contexte-yijing" id="contexte-yijing" aria-label="Contexte du tirage Yi King" hidden></section>
-    <section class="triade" id="triade" aria-label="Triade du Tarot"></section>
-
-    <section class="oracle-box" id="oracle-box" aria-label="Sentence syntaxique des trois Arcanes">
+    <section class="contexte-yijing" id="contexte-yijing" hidden></section>
+    <section class="triade" id="triade"></section>
+    <section class="oracle-box">
       <span class="oracle-label">✦ Sentence des Trois Arcanes (Sujet · Objet · Circonstance) ✦</span>
       <div class="oracle-phrase" id="oracle-phrase">—</div>
     </section>
-
     <div class="mode-bar">
       <span class="poeme-label">Résonance poétique</span>
-      <div class="mode-pills" role="group" aria-label="Mode de génération du haïku">
+      <div class="mode-pills">
         <button type="button" class="mode-pill active" data-mode="mix">Mix Oracle &amp; Haïku</button>
         <button type="button" class="mode-pill" data-mode="haiku">Haïku pur (5-7-5)</button>
         <button type="button" class="mode-pill" data-mode="sentence">Tercet oraculaire</button>
+      </div>
+    </div>
+    <div class="poeme-box" id="poeme">Chargement…</div>
+    <button id="btn-generer" class="btn-principal" type="button">Tirer une nouvelle triade</button>
+    <a class="btn-retour" id="btn-retour-oracle" href="https://albator-78.github.io/oracle-complet-yiking/" hidden>☯ Retourner à l’Oracle Yi King</a>
+    <section class="analyse" id="analyse"></section>
+    <details class="galerie-section">
+      <summary>Voir les 22 lames du Tarot dans l’ordre (0.png à 21.png)</summary>
+      <div class="galerie-grille" id="galerie-grille"></div>
+    </details>
+  </main>
+
+  <script>
+    window.onerror = function(msg, url, line) {
+      var p = document.getElementById('poeme');
+      if (p) p.textContent = 'Erreur JS ligne ' + line + ' : ' + msg;
+    };
+
+    var ARCANES = [
+      '0 · Le Mat', 'I · Le Bateleur', 'II · La Papesse', "III · L'Impératrice",
+      "IV · L'Empereur", 'V · Le Pape', "VI · L'Amoureux", 'VII · Le Chariot',
+      'VIII · La Justice', "IX · L'Hermite", 'X · La Roue de Fortune', 'XI · La Force',
+      'XII · Le Pendu', "XIII · L'Arcane sans nom", 'XIV · Tempérance', 'XV · Le Diable',
+      'XVI · La Maison Dieu', "XVII · L'Étoile", 'XVIII · La Lune', 'XIX · Le Soleil',
+      'XX · Le Jugement', 'XXI · Le Monde'
+    ];
+
+    var SENTENCES = [
+      ["Le Fou somatise", "l'expérience", "du vécu"],
+      ["Le Bateleur transmute", "les éléments", "sur la table"],
+      ["La Papesse regarde", "la morale", "à l'intérieur"],
+      ["L'Impératrice évalue", "la stabilité", "du foyer"],
+      ["L'Empereur débat de", "l'autorité", "dans la cité"],
+      ["Le Pape bénit", "les sujets", "dans la foi"],
+      ["Les Amoureux se passionnent pour", "la prochaine rencontre", "se dessinant"],
+      ["Le Chariot avance", "avec la volonté", "en soumission"],
+      ["La Justice tranche", "le vrai du faux", "avec minutie"],
+      ["L'Ermite fait avancer", "avec la lampe de la connaissance", "sous les arches de la terre"],
+      ["La Roue de Fortune actionne", "les oracles", "donnant la claire vision"],
+      ["La Force dompte", "le lion", "pour œuvrer"],
+      ["Le Pendu fait balancer", "entre les choix", "de conscience"],
+      ["L'Arcane sans nom détruit", "les miasmes", "annonçant un jour nouveau"],
+      ["La Tempérance transvase", "l'âme", "du nectar de vie"],
+      ["Le Diable exerce", "le sens", "de la créativité"],
+      ["La Maison-Dieu impose", "l'esprit de changement", "dans la contrariété"],
+      ["L'Étoile nourrit", "les états d'âme", "dévoilant le doute"],
+      ["La Lune attire", "le substantiel", "de la matière"],
+      ["Le Soleil sollicite", "l'ego", "dans l'amitié solide"],
+      ["Le Jugement catalyse", "une renaissance", "en un recueillement"],
+      ["Le Monde se façonne par", "le refreinement", "de nombreux désirs"]
+    ];
+
+    var V1 = [
+      "Le sac sur l'épaule,", "Sur la table neuve,", "Sous le voile sombre,", "Graine en plein sillon,",
+      "Pierre sur le roc,", "Entre deux piliers,", "Au croisement nu,", "Deux sphinx attelés,",
+      "Plateaux de métal,", "Pas lents dans la nuit,", "Le cercle a tourné,", "Le feu maîtrisé,",
+      "Liens noués au bois,", "Épis moissonnés,", "Deux coupes d'argent,", "Chaînes au brasier,",
+      "Tour dressée trop haut,", "Cruches d'eau versées,", "Reflets sur l'étang,", "L'ombre derrière soi,",
+      "Appel sous la dalle,", "Quatre coins du ciel,"
+    ];
+
+    var V2 = [
+      "Au bord du gouffre sans nom,", "La main choisit ses outils,", "Le livre scellé d'argent,", "L'étoile au front souverain,",
+      "L'équerre trace la loi,", "Le souffle unit les esprits,", "Le cœur hésite et frémit,", "Les rênes fermes en main,",
+      "Le glaive tranche le doute,", "La lampe sous le manteau,", "La main saisit le pivot,", "Douceur sur la gueule ouverte,",
+      "Le ciel regarde à l'envers,", "L'acier dénude le sol,", "L'eau pure passe sans bruit,", "Les torches dansent la nuit,",
+      "L'éclair frappe le donjon,", "À genoux sous l'astre clair,", "Deux tours veillent dans le bleu,", "Le grand jour chauffe la pierre,",
+      "L'éclat d'or fend le silence,", "Danse au cœur de la couronne,"
+    ];
+
+    var V3 = [
+      "Le vent libre appelle.", "L'œuvre prend racine.", "L'ombre se dévoile.", "Le verbe fleurit.",
+      "L'édifice tient.", "Le lien s'accomplit.", "La voie se décide.", "Le char passe en roi.",
+      "Tout reprend son poids.", "Le sentier s'éclaire.", "Le sort se renverse.", "Le calme triomphe.",
+      "L'être lâche prise.", "Un germe renaît.", "La fièvre s'apaise.", "Le pacte se brise.",
+      "Les murs s'ouvrent nus.", "La terre reverdit.", "Le songe s'éveille.", "La joie rayonne.",
+      "L'âme se relève.", "Le cycle est entier."
+    ];
+
+    var indices = [0, 1, 2];
+    var importe = false;
+    var mode = 'mix';
+    var params = new URLSearchParams(window.location.search);
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function norm(t) {
+      return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+    }
+
+    function trouverArcane(nom) {
+      var alias = { ermite:'hermite', lermite:'lhermite', fou:'mat', lefou:'lemat', arcane13:'arcanesansnom', larcane13:'larcanesansnom' };
+      var r = norm(nom); r = alias[r] || r;
+      for (var i = 0; i < ARCANES.length; i++) {
+        var n = norm(ARCANES[i].replace(/^[^·]+·\s*/, ''));
+        if ((alias[n] || n) === r) return i;
+      }
+      return -1;
+    }
+
+    function lireYiKing() {
+      var hex = parseInt(params.get('hex'), 10);
+      var vers = parseInt(params.get('vers'), 10);
+      var arc = (params.get('arcanes') || '').split('|').map(function(x){ return x.trim(); }).filter(Boolean);
+      if (!(hex >= 1 && hex <= 64)) return null;
+      var idx = arc.length === 3 ? arc.map(trouverArcane) : [];
+      return {
+        hex: hex,
+        vers: (vers >= 1 && vers <= 64) ? vers : null,
+        lignes: params.get('lignes') || 'non transmises',
+        mutantes: params.get('mutantes') || 'aucune',
+        base: params.get('base') || '',
+        manif: params.get('manifestation') || '',
+        idx: (idx.length === 3 && idx.every(function(x){ return x >= 0; })) ? idx : null
+      };
+    }
+
+    var YK = lireYiKing();
+
+    function afficherYK() {
+      if (!YK) return;
+      var z = document.getElementById('contexte-yijing');
+      document.getElementById('btn-retour-oracle').hidden = false;
+      z.hidden = false;
+      z.innerHTML = '<strong>☯ Résonance du tirage Yi King</strong><br>' +
+        'Hexagramme initial : <strong>' + YK.hex + '</strong>' + (YK.vers ? ' → Relatif : <strong>' + YK.vers + '</strong>' : '') + '<br>' +
+        'Lignes : ' + esc(YK.lignes) + ' · Mutantes : ' + esc(YK.mutantes) +
+        (YK.base && YK.manif ? '<br>Mouvement : ' + esc(YK.base) + ' → ' + esc(YK.manif) : '');
+    }
+
+    function afficherPoeme() {
+      var i1 = indices[0], i2 = indices[1], i3 = indices[2];
+      var l1, l2, l3, note;
+      if (mode === 'haiku') {
+        l1 = V1[i1]; l2 = V2[i2]; l3 = V3[i3];
+        note = 'Haïku métrique classique (5–7–5 syllabes).';
+      } else if (mode === 'sentence') {
+        l1 = SENTENCES[i1][0] + ','; l2 = SENTENCES[i2][1] + ','; l3 = SENTENCES[i3][2] + '.';
+        note = 'Tercet oraculaire pur : Sujet · Objet · Circonstance.';
+      } else {
+        l1 = SENTENCES[i1][0] + ',';
+        l2 = SENTENCES[i2][1] + ' — ' + V2[i2].toLowerCase();
+        l3 = SENTENCES[i3][2] + ', ' + V3[i3].toLowerCase();
+        note = 'Mix cohérent unissant la sentence des Arcanes et le haïku.';
+      }
+      document.getElementById('poeme').innerHTML = esc(l1) + '<br>' + esc(l2) + '<br>' + esc(l3) + '<span class="vers-note">' + esc(note) + '</span>';
+    }
+
+    function afficherTout() {
+      var titres = importe ? ['I · Individuation', 'II · Synchronicité', 'III · Conduite'] : ['I · Passé / Sujet', 'II · Présent / Objet', 'III · Futur / Manière'];
+      var roles = ['Le sujet agissant', 'L’objet en jeu', 'Le lieu & la manière'];
+      var questions = ['Qu’est-ce qui cherche à se constituer ?', 'Qu’est-ce que la situation me renvoie ?', 'Comment conduire la transformation ?'];
+
+      document.getElementById('triade').innerHTML = indices.map(function(idx, p) {
+        return '<article class="lame-card">' +
+          '<span class="lame-pos">' + titres[p] + '</span>' +
+          '<div class="lame-img-wrap"><img class="lame-img" src="image/' + idx + '.png" alt="' + esc(ARCANES[idx]) + '"></div>' +
+          '<span class="lame-nom">' + esc(ARCANES[idx]) + '</span>' +
+          '<div class="lame-sentence"><span class="lame-role">' + roles[p] + '</span>« ' + esc(SENTENCES[idx][p]) + ' »</div>' +
+          (importe ? '<div class="tarot-question">' + questions[p] + '</div>' : '') +
+        '</article>';
+      }).join('');
+
+      document.getElementById('oracle-phrase').innerHTML =
+        '<span class="frag-1">' + esc(SENTENCES[indices[0]][0]) + '</span> ' +
+        '<span class="frag-2">' + esc(SENTENCES[indices[1]][1]) + '</span> ' +
+        '<span class="frag-3">' + esc(SENTENCES[indices[2]][2]) + '</span>.';
+
+      afficherPoeme();
+
+      document.getElementById('analyse').innerHTML =
+        '<strong class="analyse-title">Lecture syntaxique &amp; symbolique</strong><ul>' +
+        '<li><strong>' + titres[0] + '</strong> (' + esc(ARCANES[indices[0]]) + ') : « ' + esc(SENTENCES[indices[0]][0]) + ' »</li>' +
+        '<li><strong>' + titres[1] + '</strong> (' + esc(ARCANES[indices[1]]) + ') : « ' + esc(SENTENCES[indices[1]][1]) + ' »</li>' +
+        '<li><strong>' + titres[2] + '</strong> (' + esc(ARCANES[indices[2]]) + ') : « ' + esc(SENTENCES[indices[2]][2]) + ' »</li></ul>';
+
+      document.getElementById('galerie-grille').innerHTML = ARCANES.map(function(nom, i) {
+        return '<div class="galerie-item ' + (indices.indexOf(i) >= 0 ? 'active' : '') + '">' +
+          '<img src="image/' + i + '.png" alt="' + esc(nom) + '" loading="lazy">' +
+          '<div><strong>' + esc(nom) + '</strong></div><div>' + i + '.png</div></div>';
+      }).join('');
+    }
+
+    function tirer(aleatoire) {
+      if (YK && YK.idx && !aleatoire) {
+        indices = YK.idx;
+        importe = true;
+      } else {
+        var pool = [];
+        for (var i = 0; i < 22; i++) pool.push(i);
+        indices = [
+          pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+          pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+          pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
+        ];
+        importe = false;
+      }
+      afficherTout();
+    }
+
+    document.querySelectorAll('.mode-pill').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.mode-pill').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        mode = btn.getAttribute('data-mode');
+        afficherPoeme();
+      });
+    });
+
+    document.getElementById('btn-generer').addEventListener('click', function() { tirer(true); });
+
+    afficherYK();
+    tirer(false);
+  </script>
+</body>
+</html>
+ode="sentence">Tercet oraculaire</button>
       </div>
     </div>
 
