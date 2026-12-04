@@ -774,6 +774,323 @@
       'Le cycle est entier.'
     ];
 
+    // ============================open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .galerie-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .galerie-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem;
+      background: #faf8f5;
+      border: 1px solid #e6e0d8;
+      border-radius: 6px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .galerie-item.active {
+      background: rgba(140, 74, 50, 0.06);
+      border-color: #8c4a32;
+      box-shadow: 0 2px 8px rgba(140, 74, 50, 0.14);
+    }
+
+    .galerie-item img {
+      width: 100%;
+      aspect-ratio: 3 / 5;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #d8c7b8;
+      margin-bottom: 0.45rem;
+    }
+
+    .galerie-item-titre {
+      color: #2c2a29;
+      font-family: Georgia, serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .galerie-item-fichier {
+      margin-top: 0.2rem;
+      color: #7a746e;
+      font-size: 0.68rem;
+    }
+
+    .erreur {
+      color: #8b1e1e;
+      font-style: normal;
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 1rem 0.7rem;
+      }
+
+      .container {
+        padding: 1.4rem 1rem;
+      }
+
+      .triade {
+        grid-template-columns: 1fr;
+      }
+
+      .lame-pos {
+        min-height: auto;
+      }
+
+      .lame-img-wrap {
+        max-width: 170px;
+      }
+
+      .poeme-box {
+        padding: 1.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+    <h1>Tarot poétique — Triade en haïku</h1>
+
+    <p class="sous-titre">
+      Alliance entre la syntaxe divinatoire des trois Arcanes,
+      la métrique du haïku et l’Oracle Yi King.
+    </p>
+
+    <section
+      class="contexte-yijing"
+      id="contexte-yijing"
+      aria-label="Contexte du tirage Yi King"
+      hidden
+    ></section>
+
+    <section
+      class="triade"
+      id="triade"
+      aria-label="Triade du Tarot"
+    ></section>
+
+    <section
+      class="oracle-box"
+      id="oracle-box"
+      aria-label="Sentence syntaxique des trois Arcanes"
+    >
+      <span class="oracle-label">✦ Sentence des Trois Arcanes (Sujet · Objet · Circonstance) ✦</span>
+      <div class="oracle-phrase" id="oracle-phrase">—</div>
+    </section>
+
+    <div class="mode-bar">
+      <span class="poeme-label">Résonance poétique</span>
+      <div class="mode-pills" role="group" aria-label="Mode de génération du haïku">
+        <button type="button" class="mode-pill active" data-mode="mix">Mix Oracle &amp; Haïku</button>
+        <button type="button" class="mode-pill" data-mode="haiku">Haïku pur (5-7-5)</button>
+        <button type="button" class="mode-pill" data-mode="sentence">Tercet oraculaire</button>
+      </div>
+    </div>
+
+    <div
+      class="poeme-box"
+      id="poeme"
+      aria-live="polite"
+    >
+      Chargement du module WebAssembly…
+    </div>
+
+    <button
+      id="btn-generer"
+      class="btn-principal"
+      type="button"
+      disabled
+    >
+      Tirer une nouvelle triade
+    </button>
+
+    <a
+      class="btn-retour"
+      id="btn-retour-oracle"
+      href="https://albator-78.github.io/oracle-complet-yiking/"
+      hidden
+    >
+      ☯ Retourner à l’Oracle Yi King
+    </a>
+
+    <section
+      class="analyse"
+      id="analyse"
+      aria-live="polite"
+    ></section>
+
+    <details class="galerie-section" id="galerie-section">
+      <summary>Voir les 22 lames du Tarot dans l’ordre (0.png à 21.png)</summary>
+      <div class="galerie-grille" id="galerie-grille"></div>
+    </details>
+  </main>
+
+  <script>
+    'use strict';
+
+    // =====================================================
+    // CHEMIN DES IMAGES (0.png à 21.png)
+    // =====================================================
+
+    const CHEMIN_IMAGES = 'image';
+
+    function urlImageArcane(indice) {
+      return `${CHEMIN_IMAGES}/${indice}.png`;
+    }
+
+    // =====================================================
+    // ARCANES & SENTENCES SYNTAXIQUES (issu d'index22.html)
+    // =====================================================
+
+    const ARCANES = [
+      '0 · Le Mat',
+      'I · Le Bateleur',
+      'II · La Papesse',
+      "III · L'Impératrice",
+      "IV · L'Empereur",
+      'V · Le Pape',
+      "VI · L'Amoureux",
+      'VII · Le Chariot',
+      'VIII · La Justice',
+      "IX · L'Hermite",
+      'X · La Roue de Fortune',
+      'XI · La Force',
+      'XII · Le Pendu',
+      "XIII · L'Arcane sans nom",
+      'XIV · Tempérance',
+      'XV · Le Diable',
+      'XVI · La Maison Dieu',
+      "XVII · L'Étoile",
+      'XVIII · La Lune',
+      'XIX · Le Soleil',
+      'XX · Le Jugement',
+      'XXI · Le Monde'
+    ];
+
+    const SENTENCES_ARCANES = [
+      { pos1: "Le Fou somatise",                  pos2: "l'expérience",                     pos3: "du vécu" },
+      { pos1: "Le Bateleur transmute",            pos2: "les éléments",                     pos3: "sur la table" },
+      { pos1: "La Papesse regarde",               pos2: "la morale",                        pos3: "à l'intérieur" },
+      { pos1: "L'Impératrice évalue",             pos2: "la stabilité",                     pos3: "du foyer" },
+      { pos1: "L'Empereur débat de",              pos2: "l'autorité",                       pos3: "dans la cité" },
+      { pos1: "Le Pape bénit",                    pos2: "les sujets",                       pos3: "dans la foi" },
+      { pos1: "Les Amoureux se passionnent pour", pos2: "la prochaine rencontre",           pos3: "se dessinant" },
+      { pos1: "Le Chariot avance",                pos2: "avec la volonté",                  pos3: "en soumission" },
+      { pos1: "La Justice tranche",               pos2: "le vrai du faux",                  pos3: "avec minutie" },
+      { pos1: "L'Ermite fait avancer",            pos2: "avec la lampe de la connaissance", pos3: "sous les arches de la terre" },
+      { pos1: "La Roue de Fortune actionne",      pos2: "les oracles",                      pos3: "donnant la claire vision" },
+      { pos1: "La Force dompte",                  pos2: "le lion",                          pos3: "pour œuvrer" },
+      { pos1: "Le Pendu fait balancer",           pos2: "entre les choix",                  pos3: "de conscience" },
+      { pos1: "L'Arcane sans nom détruit",        pos2: "les miasmes",                      pos3: "annonçant un jour nouveau" },
+      { pos1: "La Tempérance transvase",          pos2: "l'âme",                            pos3: "du nectar de vie" },
+      { pos1: "Le Diable exerce",                 pos2: "le sens",                          pos3: "de la créativité" },
+      { pos1: "La Maison-Dieu impose",            pos2: "l'esprit de changement",           pos3: "dans la contrariété" },
+      { pos1: "L'Étoile nourrit",                 pos2: "les états d'âme",                  pos3: "dévoilant le doute" },
+      { pos1: "La Lune attire",                   pos2: "le substantiel",                   pos3: "de la matière" },
+      { pos1: "Le Soleil sollicite",              pos2: "l'ego",                            pos3: "dans l'amitié solide" },
+      { pos1: "Le Jugement catalyse",             pos2: "une renaissance",                  pos3: "en un recueillement" },
+      { pos1: "Le Monde se façonne par",          pos2: "le refreinement",                  pos3: "de nombreux désirs" }
+    ];
+
+    // =====================================================
+    // VERS POÉTIQUES ORIGINAUX (5 - 7 - 5)
+    // =====================================================
+
+    const VERS_POS_1 = [
+      "Le sac sur l'épaule,",
+      'Sur la table neuve,',
+      'Sous le voile sombre,',
+      'Graine en plein sillon,',
+      'Pierre sur le roc,',
+      'Entre deux piliers,',
+      'Au croisement nu,',
+      'Deux sphinx attelés,',
+      'Plateaux de métal,',
+      'Pas lents dans la nuit,',
+      'Le cercle a tourné,',
+      'Le feu maîtrisé,',
+      'Liens noués au bois,',
+      'Épis moissonnés,',
+      "Deux coupes d'argent,",
+      'Chaînes au brasier,',
+      'Tour dressée trop haut,',
+      "Cruches d'eau versées,",
+      "Reflets sur l'étang,",
+      "L'ombre derrière soi,",
+      'Appel sous la dalle,',
+      'Quatre coins du ciel,'
+    ];
+
+    const VERS_POS_2 = [
+      'Au bord du gouffre sans nom,',
+      'La main choisit ses outils,',
+      "Le livre scellé d'argent,",
+      "L'étoile au front souverain,",
+      "L'équerre trace la loi,",
+      'Le souffle unit les esprits,',
+      'Le cœur hésite et frémit,',
+      'Les rênes fermes en main,',
+      'Le glaive tranche le doute,',
+      'La lampe sous le manteau,',
+      'La main saisit le pivot,',
+      'Douceur sur la gueule ouverte,',
+      "Le ciel regarde à l'envers,",
+      "L'acier dénude le sol,",
+      "L'eau pure passe sans bruit,",
+      'Les torches dansent la nuit,',
+      "L'éclair frappe le donjon,",
+      "À genoux sous l'astre clair,",
+      'Deux tours veillent dans le bleu,',
+      'Le grand jour chauffe la pierre,',
+      "L'éclat d'or fend le silence,",
+      'Danse au cœur de la couronne,'
+    ];
+
+    const VERS_POS_3 = [
+      'Le vent libre appelle.',
+      "L'œuvre prend racine.",
+      "L'ombre se dévoile.",
+      'Le verbe fleurit.',
+      "L'édifice tient.",
+      "Le lien s'accomplit.",
+      'La voie se décide.',
+      'Le char passe en roi.',
+      'Tout reprend son poids.',
+      "Le sentier s'éclaire.",
+      'Le sort se renverse.',
+      'Le calme triomphe.',
+      "L'être lâche prise.",
+      'Un germe renaît.',
+      "La fièvre s'apaise.",
+      'Le pacte se brise.',
+      "Les murs s'ouvrent nus.",
+      'La terre reverdit.',
+      "Le songe s'éveille.",
+      'La joie rayonne.',
+      "L'âme se relève.",
+      'Le cycle est entier.'
+    ];
+
     // ============================ion>
 
     <details class="galerie-section" id="galerie-section">
